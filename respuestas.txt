@@ -1,0 +1,8 @@
+1. El problema es que se abre y cierra una conexión a la base de datos en cada request. Esto hace que el servidor sea lento y se puedan agotar las conexiones.
+2. Si PostgreSQL está apagado, la conexión falla. Luego intenta cerrar la conexión aunque no se haya abierto correctamente, lo que puede generar error.
+3. Porque todo está en un solo archivo. Esto hace que sea difícil de mantener, entender y trabajar en equipo.
+4. Sirve para evitar SQL Injection, lo que protege la base de datos de ataques.
+5. Client abre una conexión por uso, mientras que Pool reutiliza conexiones. Pool es mejor para aplicaciones grandes.
+6. Un Router permite separar las rutas en distintos archivos. Las rutas no incluyen el prefijo porque se define en el server principal.
+7. El archivo principal ahora solo configura el servidor, mientras que las rutas están separadas en otros archivos.
+8. No hace falta cerrar conexiones manualmente porque Pool las maneja automáticamente.
